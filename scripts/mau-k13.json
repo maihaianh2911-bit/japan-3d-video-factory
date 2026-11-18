@@ -1,0 +1,65 @@
+{
+  "channel": "k13",
+  "stage": "render",
+  "title": "津波まで、{あと3分}",
+  "notes": "Sample of the machine (offline checks and the format). Not approved by the owner, not for posting. The look is provisional.",
+  "timer": {"mode": "down", "label": "津波到達まで", "start": 180, "format": "m:ss.cc"},
+  "beats": [
+    {
+      "scene": "beach-town", "shot": "beach", "hook": true,
+      "sub": "海辺の町で、強い揺れが長く続いた",
+      "lines": ["海辺の町で、強い揺れが、長く続きました。", "もし、津波が来るまで3分しかないとしたら、あなたはどう動きますか。"],
+      "events": [{"do": "shake", "strength": 0.8, "at": 0, "for": 4.5}]
+    },
+    {
+      "scene": "beach-town", "shot": "street",
+      "caption": "警報を、{待たない}", "sub": "強い揺れ・長い揺れは、すぐ避難",
+      "lines": ["気象庁は、海の近くで強い揺れや長い揺れを感じたら、すぐに避難するよう呼びかけています。", "津波警報や注意報が出るのを、待つ必要はありません。"],
+      "events": [{"do": "move", "what": "people", "to": 0.35}, {"do": "camera", "to": "wide", "at": 0.45, "for": 4}]
+    },
+    {
+      "scene": "beach-town", "shot": "beach",
+      "caption": "海を、{見に行かない}", "sub": "潮が引かなくても、津波は来る",
+      "lines": ["海の様子を見に行くのは、とても危険です。", "津波は、潮が引かないまま、いきなり押し寄せることもあります。"],
+      "events": [{"do": "level", "what": "wave", "to": 0.3, "at": 0.2}]
+    },
+    {
+      "scene": "beach-town", "shot": "aerial", "cut": "fade",
+      "caption": "走っても、{逃げきれない}", "sub": "水深10mでも、時速約36km",
+      "lines": ["海の深い沖合で、津波はジェット機ほどの速さで進みます。", "陸に近づいて遅くなっても、水深10メートルで時速約36キロ。短距離走の選手と同じくらいの速さです。"],
+      "events": [{"do": "level", "what": "wave", "to": 0.7}]
+    },
+    {
+      "scene": "beach-town", "shot": "street",
+      "caption": "遠くより、{高く}", "sub": "近くの津波避難ビル・タワーへ",
+      "lines": ["遠くの高台まで逃げる時間がなければ、近くの、できるだけ高い場所を目指します。", "津波避難ビルや津波避難タワーは、そのための場所です。"],
+      "events": [{"do": "move", "what": "you", "to": 1}, {"do": "move", "what": "people", "to": 1}, {"do": "camera", "to": "hill", "at": 0.55, "for": 3}]
+    },
+    {
+      "scene": "beach-town", "shot": "aerial",
+      "caption": "車ではなく、{歩いて}", "sub": "車は渋滞で動けなくなる",
+      "lines": ["車で逃げようとすると、渋滞で動けなくなるおそれがあります。", "避難は、原則として歩いて行います。"],
+      "timer": {"to": 0},
+      "events": [{"do": "move", "what": "cars", "to": 1, "for": 4}, {"do": "level", "what": "wave", "to": 1, "at": 0.4}]
+    },
+    {
+      "scene": "beach-town", "shot": "tower", "cut": "flash",
+      "caption": "すぐには、{戻らない}", "sub": "後から来る波が、高いこともある",
+      "lines": ["高い場所に着いても、すぐに戻ってはいけません。", "津波は何度もくり返し押し寄せ、後から来る波のほうが高くなることもあります。", "警報や注意報が解除されるまで、海には近づきません。"],
+      "timer": {"mode": "up", "label": "津波到達から", "at": 0},
+      "events": [{"do": "level", "what": "water", "to": 4.5, "at": 0, "for": 7}, {"do": "shake", "strength": 0.25, "at": 0, "for": 1.5}]
+    }
+  ],
+  "end": {
+    "shot": "hill",
+    "lines": ["強い揺れを感じたら、警報を待たずに、近くの高い場所へ。", "その最初の数秒が、3分後のあなたを守ります。"],
+    "fact": "津波は、水深10mでも時速約36km",
+    "headline": "揺れたら、{すぐ高い場所へ}",
+    "source": "参考：気象庁、内閣府（防災担当）、消防庁"
+  },
+  "sources": [
+    "気象庁「津波について」（強い揺れ・長い揺れを感じたら直ちに避難、潮が引かずに来る津波、水深と津波の速さ、くり返し来る津波）",
+    "内閣府（防災担当）「津波避難ビル等に係るガイドライン」",
+    "消防庁「津波避難対策推進マニュアル検討会報告書」（避難は原則として徒歩）"
+  ]
+}

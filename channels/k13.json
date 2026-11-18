@@ -1,0 +1,12 @@
+{
+  "id": "k13",
+  "number": 13,
+  "name_vi": "Sinh tồn",
+  "tag": "[K13]",
+  "voice": {"speaker": "青山龍星", "style": "ノーマル"},
+  "pace": {"speed": 1.1, "line_pause": 0.22, "beat_pause": 0.4},
+  "hashtags": ["#防災", "#サバイバル", "#shorts"],
+  "sources_required": true,
+  "timer": {"mode": "down", "format": "m:ss.cc", "unit": ""},
+  "look": {"accent": "#ff7a1a"}
+}

@@ -1,0 +1,75 @@
+{
+  "channel": "k14",
+  "stage": "render",
+  "title": "もし{地球}の回転が、\n急に止まったら？",
+  "notes": "Sample of the machine (offline checks and the format). Not approved by the owner, not for posting. The look is provisional. What happens after the stop is reasoning (inertia), labelled with と考えられます.",
+  "beats": [
+    {
+      "scene": "city-street", "shot": "street", "hook": true,
+      "sub": "あなたは、東京の交差点にいる",
+      "lines": ["あなたは今、東京の交差点に立っています。", "止まっているように見えて、地面は地球と一緒に、東へ回り続けています。", "もし、その回転が急に止まったら、何が起きるのでしょうか。"],
+      "timer": {"mode": "down", "label": "止まるまで", "at": 3, "format": "m:ss.mmm", "unit": ""},
+      "events": [{"do": "move", "what": "cars", "to": 0.15}, {"do": "move", "what": "people", "to": 0.1}]
+    },
+    {
+      "scene": "earth", "shot": "orbit",
+      "caption": "地面は、{超高速}で動いている", "sub": "赤道では、時速約1700km",
+      "lines": ["地球は、およそ1日に1回、回っています。", "赤道では地面が時速約1700キロ、東京でも、時速1300キロを超える速さです。"],
+      "timer": {"to": 0},
+      "events": [{"do": "camera", "to": "close", "at": 0.5, "for": 4}]
+    },
+    {
+      "scene": "earth", "shot": "close",
+      "caption": "回転が、{止まった}", "sub": "でも、地上のものは止まれない",
+      "lines": ["その回転が、ぴたりと止まったとします。", "けれど、地面の上にあるものには、それまでの速さが残っています。"],
+      "timer": {"mode": "up", "label": "止まってから", "at": 0, "slow": 20, "format": "s.mmm", "unit": "秒"},
+      "events": [{"do": "level", "what": "spin", "to": 0, "at": 0.15, "for": 1.2}]
+    },
+    {
+      "scene": "city-street", "shot": "street", "cut": "flash",
+      "caption": "人も車も、{東へ}", "sub": "音より速く、投げ出される",
+      "lines": ["人も車も、東へ向かって、時速1300キロを超える速さで投げ出されると考えられます。", "これは、音の速さよりも速いのです。"],
+      "timer": {"slow": 12},
+      "events": [
+        {"do": "shake", "strength": 1.2, "at": 0, "for": 3},
+        {"do": "vanish", "what": "people", "at": 0.08, "for": 0.4},
+        {"do": "vanish", "what": "cars", "at": 0.1, "for": 0.4},
+        {"do": "level", "what": "dust", "to": 0.8, "at": 0.1, "for": 2},
+        {"do": "level", "what": "lean", "to": 0.7, "at": 0.1, "for": 2.5}
+      ]
+    },
+    {
+      "scene": "sky", "shot": "wide",
+      "caption": "空気も、{止まらない}", "sub": "地上を吹き抜ける、超音速の風",
+      "lines": ["空気も、止まりません。", "大気はそのまま動き続け、音速を超える風となって、地上を吹き抜けると考えられます。"],
+      "timer": {"slow": 8},
+      "events": [{"do": "level", "what": "wind", "to": 1, "at": 0.2, "for": 2}, {"do": "level", "what": "dark", "to": 0.4, "at": 0.3, "for": 3}]
+    },
+    {
+      "scene": "beach-town", "shot": "aerial",
+      "caption": "海も、{あふれ出す}", "sub": "海水も、東へ動き続ける",
+      "lines": ["海の水も東へ押し寄せ、巨大な波となって、陸をのみこむと考えられます。"],
+      "timer": {"slow": 6},
+      "events": [{"do": "level", "what": "wave", "to": 1, "at": 0, "for": 3}, {"do": "level", "what": "water", "to": 7, "at": 0.45, "for": 4}]
+    },
+    {
+      "scene": "earth", "shot": "orbit",
+      "caption": "昼が、{半年}つづく", "sub": "回らない地球では、1日が1年に",
+      "lines": ["そして、回転が止まったままなら、昼と夜は、それぞれ半年ずつ続くことになります。"],
+      "timer": {"hide": true},
+      "events": [{"do": "camera", "to": "far", "at": 0.3, "for": 5}]
+    }
+  ],
+  "end": {
+    "scene": "city-street", "shot": "skyline",
+    "lines": ["でも実際の地球は、今日も止まらずに回っています。", "止まっているように見えるあなたも、この瞬間、時速1300キロを超える速さで、地球と一緒に回っているのです。"],
+    "fact": "東京の地面は、時速1300km以上で回っている",
+    "headline": "次は、何が{止まったら}見たい？",
+    "ask": "コメントで教えて"
+  },
+  "sources": [
+    "地球の赤道半径 約6378km、自転周期 約23時間56分からの計算：赤道で時速約1670km、北緯35.7度の東京で時速約1360km",
+    "音速：気温15℃で秒速約340m（時速約1225km）",
+    "自転しない地球では、太陽が1年かけて空を一周する：昼と夜が約半年ずつ"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "k14",
+  "number": 14,
+  "name_vi": "Nếu… thì sao?",
+  "tag": "[K14]",
+  "voice": {"speaker": "青山龍星", "style": "ノーマル"},
+  "pace": {"speed": 1.1, "line_pause": 0.22, "beat_pause": 0.4},
+  "hashtags": ["#もしも", "#科学", "#shorts"],
+  "sources_required": false,
+  "timer": {"mode": "up", "format": "s.mmm", "unit": "秒"},
+  "look": {"accent": "#ffb000"}
+}
