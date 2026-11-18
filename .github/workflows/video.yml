@@ -1,0 +1,415 @@
+name: Video 3D
+
+# One issue "[K13] …" (Sinh tồn) or "[K14] …" (Nếu… thì sao?) = one video. The owner opens the issue with a topic ->
+# Claude writes scripts/<channel>-<date>-<short>.json with "issue": N and pushes it to main -> this workflow makes the
+# voice (VOICEVOX in Docker), the plan, the 3D pictures (Remotion, software WebGL --gl=angle) and the final video, and
+# publishes it on the renders branch -> Claude checks the stills -> done. An owner comment -> Claude fixes.
+# Claude's side: AGENT_3D.md. GitHub calls Claude after every step (secrets CLAUDE_TASK_URL / CLAUDE_TASK_TOKEN).
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'script: dựng lại một kịch bản · check: kiểm tra mã và dựng thử 2 video mẫu'
+        type: choice
+        options: [script, check]
+        default: script
+      script:
+        description: 'Tên file trong scripts/ (không có .json), cho chế độ script'
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'captions/**'
+      - 'channels/**'
+      - 'threed/**'
+      - 'src/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'remotion.config.ts'
+      - '.github/workflows/video.yml'
+
+permissions:
+  contents: read
+
+# No group for the whole workflow (a group keeps one waiting run and drops the others): the video job has one group
+# per script instead, so two runs of the same script never overlap and the newest push of a script wins.
+
+jobs:
+  # 1) The owner opens a [K13]/[K14] issue -> labels, a comment, and Claude is called to write the script
+  start:
+    if: >-
+      github.event_name == 'issues'
+      && (startsWith(github.event.issue.title, '[K13]') || startsWith(github.event.issue.title, '[K14]'))
+      && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+      TITLE: ${{ github.event.issue.title }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tools }
+      - name: Gắn nhãn
+        run: |
+          case "$TITLE" in
+            '[K13]'*) CHANNEL=k13 ;;
+            *) CHANNEL=k14 ;;
+          esac
+          gh issue edit "$N" --add-label "3d,$CHANNEL,3d-plan"
+      - name: Gọi Claude
+        id: wake
+        env:
+          CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
+          CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
+          WAKE_COMMENT: 'no'   # the next step writes the one comment
+        run: bash tools/wake_claude.sh "Phiếu video 3D mới số $N." "$N"
+      - name: Nhận phiếu
+        env:
+          WAKE: ${{ steps.wake.outputs.wake }}
+          NOTE: ${{ steps.wake.outputs.note }}
+        run: |
+          if [[ "$WAKE" == ok || "$WAKE" == busy ]]; then
+            gh issue comment "$N" --body "🤖 Đã nhận phiếu. Claude sẽ viết kịch bản tiếng Nhật và chọn cảnh 3D, máy tạo giọng và dựng video, Claude kiểm tra lại. Mỗi bước xong sẽ báo ở đây."
+          else
+            gh issue comment "$N" --body "🤖 Đã nhận phiếu, nhưng Claude chưa bắt đầu làm. ${NOTE#🤖 }"
+          fi
+
+  # 2) The owner comments on an open video issue -> Claude reads it and fixes
+  fix:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.state == 'open'
+      && !github.event.issue.pull_request
+      && contains(github.event.issue.labels.*.name, '3d')
+      && github.event.comment.user.login == github.repository_owner
+      && !startsWith(github.event.comment.body, '🤖')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', N: '${{ github.event.issue.number }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tools }
+      - name: Gắn nhãn
+        run: |
+          gh issue edit "$N" --add-label 3d-fix || true
+          gh issue edit "$N" --remove-label 3d-done || true
+      - name: Gọi Claude
+        id: wake
+        env:
+          CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
+          CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
+          WAKE_COMMENT: 'no'
+        run: bash tools/wake_claude.sh "Chủ kênh yêu cầu sửa phiếu video 3D số $N." "$N"
+      - name: Nhận yêu cầu sửa
+        env:
+          WAKE: ${{ steps.wake.outputs.wake }}
+          NOTE: ${{ steps.wake.outputs.note }}
+        run: |
+          if [[ "$WAKE" == ok || "$WAKE" == busy ]]; then
+            gh issue comment "$N" --body "🤖 Đã nhận yêu cầu. Claude sẽ sửa và máy dựng lại."
+          else
+            gh issue comment "$N" --body "🤖 Đã nhận yêu cầu sửa, nhưng Claude chưa bắt đầu làm. ${NOTE#🤖 }"
+          fi
+
+  # 2b) The owner comments on a closed video issue -> a short note instead of silence
+  closed:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.state == 'closed'
+      && !github.event.issue.pull_request
+      && contains(github.event.issue.labels.*.name, '3d')
+      && github.event.comment.user.login == github.repository_owner
+      && !startsWith(github.event.comment.body, '🤖')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { issues: write }
+    steps:
+      - name: Báo phiếu đã đóng
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', N: '${{ github.event.issue.number }}' }
+        run: |
+          gh issue comment "$N" --body "🤖 Phiếu này đã đóng nên Claude không nhận yêu cầu ở đây. Muốn sửa video này: bấm Reopen issue (mở lại phiếu) ở cuối trang, rồi viết lại yêu cầu trong một bình luận mới."
+
+  # 3) A push (or a manual run) -> what to make: every script added or changed, a caption changed alone, the check
+  plan:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { contents: read }
+    outputs:
+      items: ${{ steps.plan.outputs.items }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Choose what to make
+        id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          SCRIPT: ${{ inputs.script }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # A push makes every script it adds or changes (one job each; the samples mau-* are only checked); a
+          # posting caption changed without its script is only published beside the finished video; a push that
+          # changes code (or a sample) runs the offline check: stills and short clips of the two samples.
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
+            git -c core.quotePath=false diff -z --name-only --no-renames --diff-filter=AM "$BEFORE" HEAD -- 'scripts/*.json' > /tmp/scripts
+            git -c core.quotePath=false diff -z --name-only --no-renames --diff-filter=AM "$BEFORE" HEAD -- 'captions/*.txt' > /tmp/captions
+            git -c core.quotePath=false diff -z --name-only --no-renames "$BEFORE" HEAD -- . ':!scripts' ':!captions' > /tmp/code
+            python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          read = lambda path: [name for name in open(path, encoding="utf-8").read().split("\0") if name]
+          scripts = [name.removeprefix("scripts/").removesuffix(".json") for name in read("/tmp/scripts")]
+          captions = [name.removeprefix("captions/").removesuffix(".txt") for name in read("/tmp/captions")]
+          samples = [name for name in scripts + captions if name.startswith("mau-")]
+          items = [{"mode": "script", "name": name} for name in scripts if not name.startswith("mau-")]
+          items += [{"mode": "caption", "name": name} for name in captions if name not in scripts and not name.startswith("mau-")]
+          if read("/tmp/code") or samples:
+              items.append({"mode": "check", "name": "samples"})
+          print("items=" + json.dumps(items, ensure_ascii=False))
+          PY
+          elif [[ "$MODE" == "check" ]]; then
+            echo 'items=[{"mode": "check", "name": "samples"}]' >> "$GITHUB_OUTPUT"
+          else
+            python3 -c 'import json, os; print("items=" + json.dumps([{"mode": "script", "name": os.environ["SCRIPT"]}], ensure_ascii=False))' >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
+  video:
+    needs: plan
+    if: needs.plan.outputs.items != '[]'
+    runs-on: ubuntu-24.04
+    # a 160-second video renders in about 11-17 minutes on a 4-core runner (measured: 4-6 s per second of video)
+    timeout-minutes: 75
+    permissions: { contents: write, issues: write }
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.items) }}
+    name: ${{ matrix.mode }} ${{ matrix.name }}
+    concurrency:
+      group: 3d-${{ matrix.mode }}-${{ matrix.name }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
+      CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
+      MODE: ${{ matrix.mode }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the script
+        id: plan
+        run: |
+          STAGE=
+          if [[ "$MODE" != check ]]; then
+            [[ "$NAME" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || { echo "::error::bad name '$NAME': lowercase ASCII letters, digits, '.' and '-'"; exit 1; }
+          fi
+          if [[ "$MODE" == script || "$MODE" == caption ]] && [[ -f "scripts/$NAME.json" ]]; then
+            # read first, so that a script with problems reports to its issue
+            ISSUE=$(python3 tools/script_issue.py "scripts/$NAME.json")
+            echo "ISSUE=$ISSUE" >> "$GITHUB_ENV"
+          fi
+          if [[ "$MODE" == script ]]; then
+            [[ -f "scripts/$NAME.json" ]] || { echo "::error::scripts/$NAME.json not found"; exit 1; }
+            python3 -m threed.check "scripts/$NAME.json" || {
+              echo "WHY=file kịch bản scripts/$NAME.json có lỗi (xem nhật ký: python -m threed.check)" >> "$GITHUB_ENV"
+              exit 1; }
+            STAGE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8'))['stage'])" "scripts/$NAME.json")
+          fi
+          if [[ "$MODE" == caption ]]; then
+            python3 -m threed.captions "captions/$NAME.txt" || {
+              echo "WHY=caption captions/$NAME.txt chưa đúng mẫu (xem nhật ký)" >> "$GITHUB_ENV"; exit 1; }
+          fi
+          echo "stage=$STAGE" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE name=$NAME stage=$STAGE"
+          if [[ "$STAGE" == draft ]]; then
+            echo "Kịch bản \`$NAME\` là bản nháp (\"stage\": \"draft\"): đã kiểm tra, chưa tạo giọng, chưa dựng." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Publish the posting caption
+        # only the caption changed: it is added beside the finished video, nothing else on renders changes
+        if: matrix.mode == 'caption'
+        run: |
+          mkdir -p caption-only && cp "captions/$NAME.txt" caption-only/caption.txt
+          status=0; PUBLISH_MODE=add tools/publish.sh "$NAME" caption-only caption || status=$?
+          if [[ $status == 3 ]]; then
+            echo "Chưa có video \`$NAME\` trên nhánh renders: caption sẽ được đăng cùng lần dựng video." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ $status != 0 ]]; then
+            echo "WHY=không đăng được caption lên nhánh renders" >> "$GITHUB_ENV"; exit $status
+          else
+            echo "Caption: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/renders/$NAME/caption.txt" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 'Phiếu: đang dựng video'
+        if: steps.plan.outputs.stage == 'render' && env.ISSUE != ''
+        run: |
+          gh issue edit "$ISSUE" --add-label 3d-render || true
+          for l in 3d-plan 3d-check 3d-done 3d-fix 3d-failed; do gh issue edit "$ISSUE" --remove-label "$l" || true; done
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.stage == 'render' || matrix.mode == 'check'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the renderer
+        if: steps.plan.outputs.stage == 'render' || matrix.mode == 'check'
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          # ffmpeg (final encode, stills sheet) and the Japanese font of the overlays and the 3D signs
+          for try in 1 2 3; do
+            timeout 240 sudo apt-get update -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30 \
+              && timeout 420 sudo apt-get install -y -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30 ffmpeg fonts-noto-cjk \
+              && break
+            echo "::warning::apt try $try failed or timed out, trying again"; sleep 10
+          done
+          command -v ffmpeg >/dev/null
+          fc-list | grep -q "Noto Sans CJK JP" || { echo "::error::the Japanese font Noto Sans CJK JP is missing"; exit 1; }
+      - name: Offline check (code push)
+        if: matrix.mode == 'check'
+        run: |
+          tools/check.sh dist/check
+          echo "Kiểm tra mã: OK (ảnh tĩnh và đoạn 6 giây của 2 video mẫu, bảng các cảnh 3D: trong Artifacts)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the check results
+        if: matrix.mode == 'check' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: japan-3d-check-${{ github.run_number }}
+          path: |
+            dist/check/*/sheet.jpg
+            dist/check/*/clip.mp4
+            dist/check/kit/kit.jpg
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Start the Japanese voice engine
+        if: steps.plan.outputs.stage == 'render'
+        run: |
+          # Pinned (cpu-latest was this version on 14/11/2026): a new engine can change the voice or its timing.
+          IMAGE=voicevox/voicevox_engine:cpu-0.26.1
+          for attempt in 1 2 3; do docker pull --quiet "$IMAGE" && break; echo "docker pull failed (attempt $attempt)"; sleep $((attempt * 15)); done
+          docker run --detach --name voicevox --publish 127.0.0.1:50021:50021 "$IMAGE"
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent --max-time 4 http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 3
+          done
+          docker logs voicevox
+          echo "WHY=máy tạo giọng VOICEVOX không khởi động được (chạy lại là được)" >> "$GITHUB_ENV"
+          exit 1
+      - name: Voice
+        id: voice
+        if: steps.plan.outputs.stage == 'render'
+        run: |
+          python3 -m threed.voice "scripts/$NAME.json" work || {
+            echo "WHY=không tạo được giọng đọc (xem nhật ký)" >> "$GITHUB_ENV"; exit 1; }
+          python3 -c "import json; d = round(json.load(open('work/timing.json', encoding='utf-8'))['duration']); print(f'length={d // 60} phút {d % 60:02d} giây')" >> "$GITHUB_OUTPUT"
+      - name: Plan
+        if: steps.plan.outputs.stage == 'render'
+        run: |
+          status=0; python3 -m threed.plan "scripts/$NAME.json" work || status=$?
+          if [[ $status == 3 ]]; then
+            LEN=$(cat work/length.txt)
+            echo "WHY=video sẽ dài ${LEN} giây, ngoài khoảng 80–160 giây (luật thép): Claude sẽ sửa độ dài kịch bản rồi dựng lại" >> "$GITHUB_ENV"
+          fi
+          exit $status
+      - name: 'Phiếu: giọng đọc xong'
+        if: steps.plan.outputs.stage == 'render' && env.ISSUE != ''
+        env:
+          LEN: ${{ steps.voice.outputs.length }}
+        run: |
+          gh issue comment "$ISSUE" --body "🤖 Giọng đọc xong: ${LEN}. Máy đang dựng hình 3D (khoảng 10–20 phút)." || true
+      - name: Render the 3D pictures
+        if: steps.plan.outputs.stage == 'render'
+        run: |
+          node tools/render.mjs video work/plan.json work/pictures.mp4 --concurrency="$(nproc)" || {
+            echo "WHY=dựng hình 3D bị lỗi (xem nhật ký)" >> "$GITHUB_ENV"; exit 1; }
+      - name: Final video, subtitles, stills sheet
+        id: final
+        if: steps.plan.outputs.stage == 'render'
+        run: |
+          mkdir -p dist
+          python3 -m threed.encode work/pictures.mp4 work/voice.wav dist/video.mp4
+          ffprobe -v error -show_entries stream=codec_name,codec_type,width,height,r_frame_rate:format=duration -of json dist/video.mp4 > work/probe.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          probe = json.loads(Path('work/probe.json').read_text())
+          plan = json.loads(Path('work/plan.json').read_text(encoding='utf-8'))
+          video = next(s for s in probe['streams'] if s['codec_type'] == 'video')
+          audio = next(s for s in probe['streams'] if s['codec_type'] == 'audio')
+          assert (video['width'], video['height'], video['r_frame_rate'], video['codec_name']) == (1080, 1920, '30/1', 'h264'), video
+          assert audio['codec_name'] == 'aac', audio
+          length = float(probe['format']['duration'])
+          assert abs(length - plan['duration']) < 1.0, (length, plan['duration'])
+          size = Path('dist/video.mp4').stat().st_size / 1e6
+          print(f'video.mp4: {size:.1f} MB, {length:.1f} s')
+          if size > 98:
+              with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+                  env.write(f'WHY=video nặng {size:.0f} MB, quá giới hạn 100 MB của GitHub\n')
+              raise SystemExit('video.mp4 is too large to publish')
+          PY
+          python3 -m threed.sheet dist/video.mp4 dist/sheet.jpg --every=3
+          cp work/subtitles.srt work/plan.json work/timing.json dist/
+          # the posting caption as it is on main now (one pushed while this video was made is not lost)
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 "$URL" "+refs/heads/main:refs/remotes/origin/main" && git cat-file -e "origin/main:captions/$NAME.txt" 2>/dev/null; then
+            git show "origin/main:captions/$NAME.txt" > "work/caption-$NAME.txt"
+          elif [[ -f "captions/$NAME.txt" ]]; then
+            cp "captions/$NAME.txt" "work/caption-$NAME.txt"
+          fi
+          if [[ -f "work/caption-$NAME.txt" ]]; then
+            mkdir -p work/c && cp "work/caption-$NAME.txt" "work/c/$NAME.txt"
+            if python3 -m threed.captions "work/c/$NAME.txt"; then cp "work/c/$NAME.txt" dist/caption.txt
+            else echo "::warning::captions/$NAME.txt chưa đúng mẫu: chưa đăng (Claude sửa rồi đẩy lại caption)"; fi
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the video
+        if: steps.final.outputs.ready == 'true'
+        run: |
+          tools/publish.sh "$NAME" dist render
+          echo "Video: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/renders/$NAME/video.mp4" >> "$GITHUB_STEP_SUMMARY"
+      - name: 'Phiếu: video đã dựng'
+        if: steps.final.outputs.ready == 'true' && env.ISSUE != ''
+        env:
+          LEN: ${{ steps.voice.outputs.length }}
+        run: |
+          gh issue edit "$ISSUE" --add-label 3d-check || true
+          gh issue edit "$ISSUE" --remove-label 3d-render || true
+          B="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/renders/$NAME"
+          gh issue comment "$ISSUE" --body "🤖 Đã dựng xong bản video (giọng đọc ${LEN}). Claude đang kiểm tra lại trước khi giao.
+
+          - Video: $B/video.mp4
+          - Ảnh các cảnh: $B/sheet.jpg
+          - Phụ đề: $B/subtitles.srt$([[ -f dist/caption.txt ]] && printf '\n- Caption để đăng: %s/caption.txt' "$B")" || true
+          bash tools/wake_claude.sh "Phiếu video 3D số $ISSUE: video đã dựng, chờ kiểm tra." "$ISSUE" || true
+      - name: Upload the video
+        if: steps.final.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: japan-3d-video-${{ github.run_number }}-${{ strategy.job-index }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: 'Phiếu: báo lỗi'
+        # any failure or cancel of a script run is reported on its issue, so it never waits silently
+        if: (failure() || cancelled()) && env.ISSUE != ''
+        run: |
+          gh issue edit "$ISSUE" --add-label 3d-failed || true
+          gh issue edit "$ISSUE" --remove-label 3d-render || true
+          gh issue comment "$ISSUE" --body "🤖 Máy gặp lỗi khi làm \`$NAME\`${WHY:+: $WHY} — xem nhật ký: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . Claude sẽ xem và sửa." || true
+          bash tools/wake_claude.sh "Phiếu video 3D số $ISSUE bị lỗi." "$ISSUE" || true

@@ -1,0 +1,21 @@
+name: 🆘 Kênh 13 – Sinh tồn (video 3D)
+description: Ghi một tình huống (sóng thần, động đất, gấu, bão, núi Phú Sĩ phun trào, hỏa hoạn…) → Claude viết kịch bản tiếng Nhật theo hướng dẫn chính thức của Nhật, máy dựng video 3D dọc có giọng 青山龍星
+title: "[K13] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Cách dùng:** ghi tình huống rồi bấm **Create**. Claude viết kịch bản tiếng Nhật (lời khuyên theo hướng dẫn chính thức: 気象庁, 内閣府, 消防庁, 環境省), máy tạo giọng và dựng video 3D, Claude kiểm tra lại. Link video sẽ hiện ở bình luận cuối. Muốn sửa gì thì viết bình luận.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Tình huống (bắt buộc)
+      description: Ví dụ "sóng thần, còn 3 phút". Tiếng Việt hay tiếng Nhật đều được.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Ghi chú (không bắt buộc)
+      description: Điều muốn nhấn mạnh, cảnh muốn có, video dùng làm mẫu…

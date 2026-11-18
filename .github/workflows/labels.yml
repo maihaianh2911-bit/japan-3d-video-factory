@@ -1,0 +1,33 @@
+name: Tạo nhãn
+
+# Tạo (hoặc cập nhật) các nhãn mà dây chuyền dùng. Tự chạy khi file này thay đổi, hoặc chạy tay.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/labels.yml']
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Tạo nhãn
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          while IFS='|' read -r name color desc; do
+            gh label create "$name" --color "$color" --description "$desc" --force
+          done <<'LABELS'
+          3d|1d76db|Video 3D (kênh 13 và 14)
+          k13|d93f0b|Kênh 13: Sinh tồn
+          k14|0e8a16|Kênh 14: Nếu… thì sao?
+          3d-plan|fbca04|Video 3D: chờ Claude viết kịch bản
+          3d-render|c2e0c6|Video 3D: máy đang tạo giọng và dựng hình
+          3d-check|fbca04|Video 3D: chờ Claude kiểm tra
+          3d-done|0b6e3a|Video 3D: video xong
+          3d-fix|e99695|Video 3D: chủ kênh yêu cầu sửa
+          3d-failed|b60205|Video 3D: máy gặp lỗi
+          3d-busy|5319e7|Video 3D: Claude đang làm phiếu này
+          LABELS

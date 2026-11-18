@@ -1,0 +1,21 @@
+name: 🌍 Kênh 14 – Nếu… thì sao? (video 3D)
+description: Ghi một câu hỏi "nếu… thì sao?" → Claude viết kịch bản tiếng Nhật với số liệu khoa học đúng, máy dựng video 3D dọc có giọng 青山龍星
+title: "[K14] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Cách dùng:** ghi câu hỏi rồi bấm **Create**. Claude viết kịch bản tiếng Nhật (số liệu đúng, chỗ nào là suy đoán thì nói rõ là suy đoán), máy tạo giọng và dựng video 3D, Claude kiểm tra lại. Link video sẽ hiện ở bình luận cuối. Muốn sửa gì thì viết bình luận.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Câu hỏi (bắt buộc)
+      description: Ví dụ "nếu sắt biến mất 5 giây thì sao?". Tiếng Việt hay tiếng Nhật đều được.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Ghi chú (không bắt buộc)
+      description: Điều muốn nhấn mạnh, cảnh muốn có, video dùng làm mẫu…
