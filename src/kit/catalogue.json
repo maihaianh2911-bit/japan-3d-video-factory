@@ -1,0 +1,487 @@
+{
+  "beach-town": {
+    "about": "Japanese seaside town (tsunami): sea, beach with a yellow 津波注意 warning sign, a coastal road with cars, houses, a tsunami evacuation tower and a 6-floor evacuation building with green 津波避難 signs, a green hill behind the town. The sea is to the front (-z).",
+    "shot": "wide",
+    "shots": {
+      "wide": {
+        "pos": [0, 34, 74],
+        "look": [0, 0, -28],
+        "fov": 48,
+        "about": "high over the town from the hill side, the sea beyond"
+      },
+      "beach": {
+        "pos": [3.2, 2.1, 2.4],
+        "look": [-1, 1.4, -60],
+        "fov": 55,
+        "about": "at the top of the beach by the yellow tsunami warning sign, looking out to sea"
+      },
+      "street": {
+        "pos": [0, 2.0, 40],
+        "look": [0, 3, -40],
+        "fov": 55,
+        "about": "in the main street, looking down to the sea"
+      },
+      "tower": {
+        "pos": [-13, 13.4, 12.9],
+        "look": [3, -2, -32],
+        "fov": 55,
+        "about": "from the platform of the evacuation tower over the beach to the sea"
+      },
+      "hill": {
+        "pos": [0, 27, 82],
+        "look": [0, 2, 0],
+        "fov": 45,
+        "about": "from the hilltop over the whole town"
+      },
+      "aerial": {
+        "pos": [70, 95, 55],
+        "look": [0, 0, -12],
+        "fov": 45,
+        "about": "high side view of coast and town"
+      }
+    },
+    "dials": {
+      "water": {
+        "default": 0,
+        "min": -4,
+        "max": 12,
+        "about": "sea level in metres: below 0 the sea draws back, above 1 it floods the town (houses are 5-7 m, the tower platform 10 m, the building 20 m)"
+      },
+      "wave": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the tsunami front: 0 far out at sea (unseen), 1 breaking on the shore"
+      }
+    },
+    "things": {
+      "people": {
+        "shown": true,
+        "about": "about ten people on the beach"
+      },
+      "you": {
+        "shown": true,
+        "about": "the viewer's person (orange), on the beach"
+      },
+      "cars": {
+        "shown": true,
+        "about": "cars on the coastal road"
+      },
+      "evac-tower": {
+        "shown": true,
+        "about": "the tsunami evacuation tower"
+      },
+      "evac-building": {
+        "shown": true,
+        "about": "the 6-floor tsunami evacuation building"
+      },
+      "signs": {
+        "shown": true,
+        "about": "the 津波注意 warning sign on the beach and the green evacuation signs"
+      }
+    },
+    "movers": {
+      "people": "walk from the beach up the main street to the hilltop",
+      "you": "from the beach to the platform of the evacuation tower",
+      "cars": "drive along the coastal road, then stand in a jam"
+    }
+  },
+  "city-street": {
+    "about": "Japanese city street (earthquake; also a Tokyo street for k14): a road with a crossing and a 止まれ sign, sidewalks, buildings with vertical Japanese signboards, utility poles and wires, a red vending machine, people and cars, a park down the street on the right, a red-and-white tower (333 m) at the end of the street.",
+    "shot": "street",
+    "shots": {
+      "street": {
+        "pos": [0, 1.7, 24],
+        "look": [0, 4, -60],
+        "fov": 55,
+        "about": "eye level down the street, the tower at its end"
+      },
+      "crossing": {
+        "pos": [5.5, 7.5, 17],
+        "look": [-1.5, 0, -2],
+        "fov": 52,
+        "about": "from above the sidewalk onto the crossing"
+      },
+      "up": {
+        "pos": [5, 1.6, 6],
+        "look": [11, 19, -6],
+        "fov": 65,
+        "about": "looking up at signboards and windows"
+      },
+      "wide": {
+        "pos": [34, 46, 62],
+        "look": [0, 0, -30],
+        "fov": 45,
+        "about": "high over the street and the park"
+      },
+      "park": {
+        "pos": [10, 4, -38],
+        "look": [26, 1, -66],
+        "fov": 55,
+        "about": "the open space of the park"
+      },
+      "skyline": {
+        "pos": [0, 28, 40],
+        "look": [0, 150, -760],
+        "fov": 40,
+        "about": "over the roofs towards the tower"
+      }
+    },
+    "dials": {
+      "dust": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "dust and haze in the air"
+      },
+      "lean": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "damage: utility poles lean, signboards drop"
+      },
+      "duck": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the viewer's person crouches and covers the head"
+      }
+    },
+    "things": {
+      "people": {
+        "shown": true,
+        "about": "people on the sidewalks"
+      },
+      "you": {
+        "shown": true,
+        "about": "the viewer's person (orange), at the crossing"
+      },
+      "cars": {
+        "shown": true,
+        "about": "cars on the road"
+      },
+      "poles": {
+        "shown": true,
+        "about": "utility poles and wires"
+      },
+      "vending": {
+        "shown": true,
+        "about": "a vending machine on the sidewalk"
+      },
+      "signs": {
+        "shown": true,
+        "about": "signboards on the buildings"
+      },
+      "tower": {
+        "shown": true,
+        "about": "the red-and-white tower on the skyline"
+      }
+    },
+    "movers": {
+      "people": "walk away from the buildings into the park",
+      "you": "from the crossing into the park",
+      "cars": "drive down the road (they are thrown forward when moved fast)"
+    }
+  },
+  "mountain-trail": {
+    "about": "Japanese mountain forest (bear): hills, conifers, a dirt trail with a yellow クマ出没注意 warning sign, the viewer as a hiker with a backpack and a bear bell, an Asian black bear and a cub that can come out of the trees.",
+    "shot": "trail",
+    "shots": {
+      "trail": {
+        "pos": [1.4, 2.2, 16.5],
+        "look": [0, 1.3, -20],
+        "fov": 52,
+        "about": "behind the hiker, along the trail (the bear sign beside it)"
+      },
+      "pov": {
+        "pos": [0.3, 1.65, 11],
+        "look": [-4, 1.0, -14],
+        "fov": 55,
+        "about": "the hiker's eyes, towards where the bear comes"
+      },
+      "bear": {
+        "pos": [-3, 1.4, -1],
+        "look": [-6, 0.9, -12],
+        "fov": 50,
+        "about": "close on the bear"
+      },
+      "side": {
+        "pos": [13, 2.2, 3],
+        "look": [-2, 1, -3],
+        "fov": 50,
+        "about": "from the side: hiker and bear in one picture"
+      },
+      "wide": {
+        "pos": [32, 26, 44],
+        "look": [0, 0, -8],
+        "fov": 48,
+        "about": "high over the forest and the trail"
+      }
+    },
+    "dials": {
+      "dusk": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "evening: the light dims and turns orange"
+      },
+      "fog": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "mist between the trees"
+      },
+      "guard": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the hiker lies face down, hands over the neck (protective position)"
+      }
+    },
+    "things": {
+      "you": {
+        "shown": true,
+        "about": "the hiker (orange jacket, backpack)"
+      },
+      "bear": {
+        "shown": false,
+        "about": "an Asian black bear (hidden until it appears)"
+      },
+      "cub": {
+        "shown": false,
+        "about": "a bear cub (hidden until it appears)"
+      },
+      "bell": {
+        "shown": true,
+        "about": "a bear bell on the backpack"
+      }
+    },
+    "movers": {
+      "you": "back away slowly along the trail",
+      "bear": "come out of the trees onto the trail towards the hiker",
+      "cub": "walk out of the trees beside the trail"
+    }
+  },
+  "ash-city": {
+    "about": "Japanese city under volcanic ash (Mt Fuji): buildings, a road, an elevated railway with a green-striped train and a station (駅), people and cars, Mt Fuji on the horizon with an eruption plume, ash falling and covering the ground and the roofs.",
+    "shot": "skyline",
+    "shots": {
+      "skyline": {
+        "pos": [0, 55, 150],
+        "look": [-160, 110, -1200],
+        "fov": 40,
+        "about": "over the city towards Mt Fuji"
+      },
+      "street": {
+        "pos": [0, 1.7, 30],
+        "look": [0, 7, -60],
+        "fov": 55,
+        "about": "eye level in a street"
+      },
+      "fuji": {
+        "pos": [-60, 120, -260],
+        "look": [-320, 260, -1300],
+        "fov": 34,
+        "about": "close on Mt Fuji and the plume"
+      },
+      "rail": {
+        "pos": [26, 12, 22],
+        "look": [0, 8, -30],
+        "fov": 50,
+        "about": "the elevated railway and the train"
+      },
+      "roof": {
+        "pos": [24, 46, 30],
+        "look": [-120, 40, -700],
+        "fov": 45,
+        "about": "from a rooftop over the ash-covered city"
+      }
+    },
+    "dials": {
+      "plume": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the eruption column over Mt Fuji"
+      },
+      "ash": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "falling ash; it also greys the ground and the roofs"
+      },
+      "dark": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the sky darkens under the ash cloud"
+      }
+    },
+    "things": {
+      "people": {
+        "shown": true,
+        "about": "people in the street"
+      },
+      "you": {
+        "shown": true,
+        "about": "the viewer's person (orange)"
+      },
+      "cars": {
+        "shown": true,
+        "about": "cars on the road"
+      },
+      "train": {
+        "shown": true,
+        "about": "a train on the elevated railway"
+      },
+      "fuji": {
+        "shown": true,
+        "about": "Mt Fuji on the horizon"
+      }
+    },
+    "movers": {
+      "people": "walk into the station building (they go indoors)",
+      "you": "walk to the station building",
+      "cars": "drive along the road",
+      "train": "run along the elevated railway"
+    }
+  },
+  "sky": {
+    "about": "High in the sky (k14): blue sky, clouds, a passenger plane, the ground far below.",
+    "shot": "plane",
+    "shots": {
+      "plane": {
+        "pos": [-34, 506, 34],
+        "look": [0, 500, 0],
+        "fov": 50,
+        "about": "beside the plane"
+      },
+      "wide": {
+        "pos": [-220, 570, 240],
+        "look": [0, 480, 0],
+        "fov": 48,
+        "about": "the plane among the clouds"
+      },
+      "below": {
+        "pos": [0, 2, 0],
+        "look": [30, 500, -220],
+        "fov": 60,
+        "about": "from the ground, looking up"
+      },
+      "clouds": {
+        "pos": [0, 470, 320],
+        "look": [0, 460, 0],
+        "fov": 55,
+        "about": "through the clouds"
+      }
+    },
+    "dials": {
+      "wind": {
+        "default": 0.1,
+        "min": 0,
+        "max": 1,
+        "about": "how fast the clouds rush past (1 = a storm of supersonic wind)"
+      },
+      "dark": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the sky darkens"
+      },
+      "apart": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "the plane comes apart into pieces"
+      }
+    },
+    "things": {
+      "plane": {
+        "shown": true,
+        "about": "a passenger plane"
+      },
+      "clouds": {
+        "shown": true,
+        "about": "the clouds"
+      },
+      "birds": {
+        "shown": true,
+        "about": "a few birds"
+      }
+    },
+    "movers": {
+      "plane": "fly forward along its route"
+    }
+  },
+  "earth": {
+    "about": "The Earth from space (k14): the globe with oceans, land and ice, the Moon, stars; it can stop spinning and open as a cut-away showing crust, mantle and core.",
+    "shot": "orbit",
+    "shots": {
+      "orbit": {
+        "pos": [0, 6, 34],
+        "look": [0, 0, 0],
+        "fov": 45,
+        "about": "the whole globe"
+      },
+      "close": {
+        "pos": [9, 6, 25],
+        "look": [0, 1, 0],
+        "fov": 45,
+        "about": "closer to the surface"
+      },
+      "cut": {
+        "pos": [27, 12, 21],
+        "look": [0, 0, 0],
+        "fov": 45,
+        "about": "towards the cut-away (open with the dial cut)"
+      },
+      "moon": {
+        "pos": [-10, 8, 66],
+        "look": [12, 2, -18],
+        "fov": 45,
+        "about": "the Earth and the Moon together"
+      },
+      "far": {
+        "pos": [0, 24, 120],
+        "look": [0, 0, 0],
+        "fov": 40,
+        "about": "far away in space"
+      }
+    },
+    "dials": {
+      "spin": {
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "about": "how fast the globe turns (1 = a calm visible spin, 0 = stopped)"
+      },
+      "cut": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "about": "opens a quarter of the globe to show its layers"
+      },
+      "core": {
+        "default": 1,
+        "min": 0,
+        "max": 1,
+        "about": "the core (1 = there, 0 = vanished, a hollow remains)"
+      }
+    },
+    "things": {
+      "moon": {
+        "shown": true,
+        "about": "the Moon"
+      },
+      "stars": {
+        "shown": true,
+        "about": "the stars"
+      },
+      "earth": {
+        "shown": true,
+        "about": "the globe itself"
+      }
+    },
+    "movers": {}
+  }
+}

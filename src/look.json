@@ -1,0 +1,62 @@
+{
+  "font": "\"Noto Sans CJK JP\", \"Noto Sans JP\", \"IPAGothic\", sans-serif",
+  "weight": 700,
+  "text": "#ffffff",
+  "outline": "#11161f",
+  "accent": "#ffb000",
+  "title": {
+    "top": 150,
+    "size": 46,
+    "outline": 9
+  },
+  "hook": {
+    "top": 300,
+    "size": 104,
+    "outline": 16,
+    "sub": 42
+  },
+  "timer": {
+    "side": "left",
+    "x": 56,
+    "top": 238,
+    "size": 74,
+    "label": 30,
+    "note": 26,
+    "outline": 10
+  },
+  "caption": {
+    "center": 1190,
+    "size": 96,
+    "outline": 15,
+    "width": 980
+  },
+  "sub": {
+    "gap": 26,
+    "size": 40,
+    "outline": 8
+  },
+  "subtitles": {
+    "show": false,
+    "top": 1440,
+    "size": 42,
+    "box": "rgba(10, 14, 22, 0.62)"
+  },
+  "end": {
+    "dim": "rgba(10, 14, 22, 0.78)",
+    "fact": 50,
+    "headline": 86,
+    "ask": 40,
+    "source": 24
+  },
+  "credit": {
+    "size": 24,
+    "bottom": 120,
+    "right": 44,
+    "color": "rgba(255, 255, 255, 0.78)"
+  },
+  "pop": 0.22,
+  "fade": 0.45,
+  "drift": 0.06,
+  "shake": 0.32,
+  "canvas": 1
+}

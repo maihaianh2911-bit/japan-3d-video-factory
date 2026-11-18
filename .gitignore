@@ -1,0 +1,8 @@
+node_modules/
+dist/
+work/
+out/
+__pycache__/
+*.pyc
+.env
+*.log
