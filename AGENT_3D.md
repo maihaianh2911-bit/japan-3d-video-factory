@@ -2,11 +2,11 @@
 
 > **Iron rules (owner, 16/11/2026; full text at the top of `CLAUDE.md`).** (1) Voice, script lines, subtitles and
 > on-screen text are in **Japanese**, never another language; check before the voice step and on the finished video.
-> (2) **No video under 60 seconds**: estimate before the voice step and read the real speech length after it; if it
-> would be under 60 seconds, write the script longer (true facts on the same subject, nothing invented), say on the
-> issue what was added, then go on. Never render or deliver under 60 seconds, except a trial or sample video (the
+> (2) **No video under 61 seconds** (the only length rule, no upper limit; owner, 19/11/2026): estimate before the voice step and read the real speech length after it; if it
+> would be under 61 seconds, write the script longer (true facts on the same subject, nothing invented), say on the
+> issue what was added, then go on. Never render or deliver under 61 seconds, except a trial or sample video (the
 > owner says so, or the title or notes say `thử`, `mẫu`, `test`, `demo`).
-> (3) **Vertical, 80–160 seconds** (owner, 18/11/2026: all channels): write the script for that length.
+> (3) **Vertical** (1080×1920). The only length rule is (2), at least 61 s; the 80–160 s range is lifted (owner, 19/11/2026).
 >
 > **Channels 13–14 are separate from the other channels** (owner, 18/11/2026): the script rules of the other
 > channels do not apply; **the hook and the writing style will be set with the owner separately**. **The look is
@@ -172,13 +172,13 @@ what to change) into `CLAUDE.md` and `README.md`, and only then make `src/look.j
 A push that changes only the caption publishes it beside the finished video (no new render).
 
 ## 7. `3d-render` (the machine) and `3d-check` → done
-The machine comments the real length of the voice ("Giọng đọc xong: 1 phút 32 giây"), refuses a video outside
-80–160 s (not a trial) with `3d-failed` and the reason, renders, and publishes `<name>/video.mp4`, `sheet.jpg` (a
+The machine comments the real length of the voice ("Giọng đọc xong: 1 phút 32 giây"), refuses a video under
+61 s (not a trial) with `3d-failed` and the reason, renders, and publishes `<name>/video.mp4`, `sheet.jpg` (a
 still every 3 s with its time), `subtitles.srt`, `caption.txt`, `plan.json`, `timing.json`, `status.json`.
 
 At `3d-check`: fetch `<name>/` (its `status.json` must have your commit). Look at `sheet.jpg`: each beat in the right
 scene, captions readable, nothing broken. Read `subtitles.srt` against the script: everything Japanese (iron rule 1),
-no misread word (fix it with `"say"`). Check the length (80–160 s; iron rules 2–3). Re-read the advice (k13) and the
+no misread word (fix it with `"say"`). Check the length (at least 61 s; iron rule 2). Re-read the advice (k13) and the
 facts (k14) once more. A real fault → fix the script, push (a new render). Otherwise remove `3d-check`, add
 `3d-done` and comment (🤖, short, Vietnamese): the video link
 `https://github.com/maihaianh2911-bit/japan-3d-video-factory/blob/renders/<name>/video.mp4`, its length, links to

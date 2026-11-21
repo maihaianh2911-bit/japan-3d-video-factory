@@ -5,22 +5,21 @@
    on-screen text are in Japanese (tiếng Nhật). A script that arrives in another language is translated faithfully into Japanese (tiếng Nhật)
    first. Never a voice or text of another language: check the language of `lines` and the voice before the voice
    step, and again on the finished video. A video in the wrong language is not delivered: fix it and render again.
-2. **No video under 60 seconds.** Before the voice step, estimate the length from the script (use the seconds per
+2. **No video under 61 seconds** (owner, 19/11/2026: "ra lại luật mới, chỉ còn luật tối thiểu 61s": the only length rule, no upper limit). Before the voice step, estimate the length from the script (use the seconds per
    line of this channel's earlier videos); after the voice step, read the real length of the speech (the machine
-   comment gives it). If the video would be under 60 seconds, **write the script longer** (more true facts and
-   detail on the same subject, in the owner's tone, nothing invented) until it passes 60 seconds, tell the owner on
+   comment gives it). If the video would be under 61 seconds, **write the script longer** (more true facts and
+   detail on the same subject, in the owner's tone, nothing invented) until it reaches 61 seconds, tell the owner on
    the issue what was added, and only then go on. This is the one exception to "never change the owner's script".
-   Never render or deliver a video under 60 seconds. Only exception: a trial or sample video — the owner says so,
+   Never render or deliver a video under 61 seconds. Only exception: a trial or sample video — the owner says so,
    or the issue title or notes say `thử`, `mẫu`, `test` or `demo`.
-3. **Every video is vertical (1080×1920) and 80–160 seconds long** (owner, 18/11/2026: "tất cả các kênh đều làm
-   dạng dọc, 80-160s thôi"). Write the script for that length: under 80 s add true scenes and details of the same
-   story (never padding), over 160 s cut repetition. Trial or sample videos are the exception, as in rule 2.
+3. **Every video is vertical (1080×1920)** (owner, 18/11/2026). Its length has only rule 2, at least 61 seconds: the
+   80–160 s range of 18/11/2026 is lifted (owner, 19/11/2026: "ra lại luật mới, chỉ còn luật tối thiểu 61s").
 
 The owner is Vietnamese and not technical: answer in short, simple Vietnamese, no jargon. They write "tao" (I) and
 "mày" (you); answer the same way, "tao" for yourself and "mày" for them. Read `AGENT_3D.md` (how a video is made, the
 script format, the scene kit) before working on a video.
 
-This repo makes vertical Japanese 3D shorts (1080×1920, 30 fps, 80–160 s) for two of the owner's 14 Japanese
+This repo makes vertical Japanese 3D shorts (1080×1920, 30 fps, at least 61 s) for two of the owner's 14 Japanese
 channels (plan: `maihaianh2911-bit/japan-video-factory` → `docs/KENH-NHAT.md`, channels 13–14): a VOICEVOX voice
 (青山龍星/ノーマル for both for now, set in `channels/<id>.json`), low-poly 3D scenes drawn by Remotion with three.js
 (software WebGL, `--gl=angle`, no GPU), a running timer, the title fixed at the top, one big caption and a small sub
@@ -50,7 +49,7 @@ Claude's steps are in `AGENT_3D.md`.
 - **k14 "Nếu… thì sao?"** (what-if): science what-ifs like the owner's sample 「もし鉄が5秒間消えたら？」 (contact sheet:
   `japan-video-factory/docs/kenh-tham-khao/mau-3d-neu-sat-bien-mat.jpg`). **Facts and numbers correct** (sources in
   `"sources"`), and **every speculation labelled** as such (「〜と考えられます」, 「〜かもしれません」).
-- Both: Japanese only (iron rule 1); 80–160 s (iron rules 2 and 3; `threed/plan.py` refuses to render outside it
+- Both: Japanese only (iron rule 1); at least 61 s (iron rule 2; `threed/plan.py` refuses to render a shorter one
   unless the script says `"trial": true`); nothing invented.
 
 ## When you were started by GitHub (a Claude task, nobody in the chat)

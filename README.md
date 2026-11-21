@@ -1,6 +1,6 @@
 # Máy dựng video 3D (kênh 13 và kênh 14)
 
-Máy này làm video dọc 1080 × 1920, dài 80–160 giây, toàn bộ bằng tiếng Nhật: hình 3D khối đơn giản, giọng đọc
+Máy này làm video dọc 1080 × 1920, dài ít nhất 61 giây, toàn bộ bằng tiếng Nhật: hình 3D khối đơn giản, giọng đọc
 VOICEVOX:青山龍星, một đồng hồ chạy ở góc, tiêu đề cố định ở trên, mỗi cảnh một dòng chữ to và một dòng nhỏ khớp với
 lời đọc, cuối video có một khung kết. Claude viết kịch bản.
 
@@ -32,7 +32,7 @@ Kết quả nằm ở nhánh `renders`, thư mục `<tên video>/`: `video.mp4`,
 ## Video thử 20 giây (để chốt kiểu hình)
 
 Mở phiếu có chữ **thử** trong tiêu đề, ví dụ `[K13] thử sóng thần 20 giây`, và ghi trong phần ghi chú điều muốn xem
-(màu chữ, cỡ chữ, cảnh nào). Video thử được phép ngắn hơn 60 giây. Mày xem xong, nói thích gì, muốn đổi gì: Claude
+(màu chữ, cỡ chữ, cảnh nào). Video thử được phép ngắn hơn 61 giây. Mày xem xong, nói thích gì, muốn đổi gì: Claude
 sửa kiểu hình rồi ghi lại quyết định của mày, từ đó mọi video của kênh dùng kiểu đó.
 
 ## Thời gian dựng
