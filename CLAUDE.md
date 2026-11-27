@@ -22,7 +22,8 @@ script format, the scene kit) before working on a video.
 
 This repo makes vertical Japanese 3D shorts (1080×1920, 30 fps, 80–160 s) for two of the owner's 14 Japanese
 channels (plan: `maihaianh2911-bit/japan-video-factory` → `docs/KENH-NHAT.md`, channels 13–14): a VOICEVOX voice
-(青山龍星/ノーマル for both for now, set in `channels/<id>.json`), low-poly 3D scenes drawn by Remotion with three.js
+(青山龍星/ノーマル for both, fixed: owner, 27/11/2026, "Ép tất cả các kênh quay về giọng nhật cũ, k đổi lung tung nữa";
+`threed/channels.py` refuses a channel file with another voice), low-poly 3D scenes drawn by Remotion with three.js
 (software WebGL, `--gl=angle`, no GPU), a running timer, the title fixed at the top, one big caption and a small sub
 line per beat timed to the voice, an end card. Claude writes the scripts. One issue `[K13] …` or `[K14] …` = one
 video; the machine steps run on GitHub Actions (`.github/workflows/video.yml`, results on the `renders` branch),

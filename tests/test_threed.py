@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from threed import captions, kit, plan, script, voice  # noqa: E402
+from threed import captions, channels, kit, plan, script, voice  # noqa: E402
 from threed.text import cues, fit_size  # noqa: E402
 
 SAMPLES = {name: json.loads((ROOT / "scripts" / f"{name}.json").read_text(encoding="utf-8")) for name in ("mau-k13", "mau-k14")}
@@ -187,6 +187,14 @@ class CaptionAndKitTests(unittest.TestCase):
         self.assertTrue(any("参考 or 出典" in p for p in found))
         text = text.replace("#防災 #津波", "#防災 #サバイバル").replace("音声：VOICEVOX:青山龍星", "参考：気象庁\nVOICEVOX:青山龍星")
         self.assertEqual(captions.problems(text, channel), [])
+
+    def test_one_voice_for_every_channel(self):
+        for path in sorted((ROOT / "channels").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["voice"], {"speaker": "青山龍星", "style": "ノーマル"}, path.name)
+            self.assertEqual(channels.problems(path.stem, data), [], path.name)
+            other = dict(data, voice={"speaker": "もち子さん", "style": "ノーマル"})
+            self.assertTrue(any('"voice" must be' in p for p in channels.problems(path.stem, other)), path.name)
 
     def test_kit_tour_covers_every_shot(self):
         tour = kit.tour()

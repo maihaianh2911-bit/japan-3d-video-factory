@@ -4,7 +4,8 @@ A channel file holds
     id, number      "k13", 13: its scripts are scripts/k13-<YYYY-MM-DD>-<short>.json, its sample scripts/mau-k13.json
     name_vi         its name for the owner (Vietnamese)
     tag             what the titles of its issues start with: "[K13]"
-    voice           its VOICEVOX voice {"speaker": …, "style": …}: the narration and the on-screen credit VOICEVOX:<speaker>
+    voice           its VOICEVOX voice, always {"speaker": "青山龍星", "style": "ノーマル"} (VOICE: the one voice of
+                    every channel, owner 27/11/2026): the narration and the on-screen credit VOICEVOX:青山龍星
     pace            {"speed", "line_pause", "beat_pause"}: how fast the voice reads, the silences after a line and a beat
     hashtags        the hashtags every posting caption of the channel carries (#shorts among them)
     sources_required  true: every script lists its official sources (k13: the advice must follow official guidance)
@@ -20,6 +21,9 @@ import sys
 from . import CHANNELS
 
 KEYS = {"id", "number", "name_vi", "tag", "voice", "pace", "hashtags", "sources_required", "timer", "look"}
+# The one voice of every channel (owner, 27/11/2026: "Ép tất cả các kênh quay về giọng nhật cũ, k đổi lung tung nữa,
+# giọng nam cũ của kênh hoàng gia nhật ấy"): a channel file naming another is refused.
+VOICE = {"speaker": "青山龍星", "style": "ノーマル"}
 HASHTAG = re.compile(r"^#[^\s#]+$")
 
 
@@ -52,9 +56,9 @@ def problems(stem, data):
         found.append(f'channels/{stem}.json: "number" must be a whole number')
     if not re.fullmatch(r"\[K\d+\]", str(data.get("tag", ""))):
         found.append(f'channels/{stem}.json: "tag" must look like "[K13]"')
-    voice = data.get("voice")
-    if not (isinstance(voice, dict) and isinstance(voice.get("speaker"), str) and isinstance(voice.get("style"), str)):
-        found.append(f'channels/{stem}.json: "voice" must be {{"speaker": "…", "style": "…"}} (a VOICEVOX voice)')
+    if data.get("voice") != VOICE:   # owner, 27/11/2026: one voice for every channel, never changed again
+        found.append(f'channels/{stem}.json: "voice" must be {{"speaker": "青山龍星", "style": "ノーマル"}} (the one voice '
+                     f'of every channel, owner 27/11/2026: "k đổi lung tung nữa"), got {data.get("voice")!r}')
     pace = data.get("pace")
     if not (isinstance(pace, dict) and all(isinstance(pace.get(k), (int, float)) for k in ("speed", "line_pause", "beat_pause"))):
         found.append(f'channels/{stem}.json: "pace" must have numbers "speed", "line_pause", "beat_pause"')
