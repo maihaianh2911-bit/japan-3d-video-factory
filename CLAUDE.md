@@ -29,6 +29,10 @@ line per beat timed to the voice, an end card. Claude writes the scripts. One is
 video; the machine steps run on GitHub Actions (`.github/workflows/video.yml`, results on the `renders` branch),
 Claude's steps are in `AGENT_3D.md`.
 
+**Since 29/11/2026 channels 13 and 14 are not among the owner's 14 channels** (the plan of that day: the first section
+of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`; the owner moved the channels onto nine topics, none
+of them 3D). No video is made here unless the owner asks for one.
+
 ## Separate channels; the look and the writing style are not decided yet
 - **Channels 13 and 14 are completely separate from the owner's other channels** (owner, 18/11/2026: "ko áp luật
   này cho kênh 13, 14, 2 kênh đó riêng hoàn toàn"). The script rules of the other channels (first-line rule, one
