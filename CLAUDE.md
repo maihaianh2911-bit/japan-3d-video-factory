@@ -33,7 +33,10 @@ Claude's steps are in `AGENT_3D.md`.
 vẽ 3d, nhưng nội dung thì phải đổi"; from 29/11 to 30/11 they were out of the plan). Their old content, "sinh tồn" (k13)
 and "nếu… thì sao?" (k14), is not made any more; the new content is chosen with the owner, then written here (the list
 of every channel: the first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`). No video is made
-here until then. The channel rules below are those of the old content, kept as a record.
+here until then. **The same day the owner chose that content, and it is not 3D**: the two accounts make crime cases
+(「日本を震撼させた事件」, `japan-news-video-factory`, the `jiken` frame) and Japanese ghost stories retold from a film the
+owner sent (八尺様), both from real photographs and film (owner: "ok v là mình có 14 kênh rồi đúng k"; the list is the first
+section of `docs/KENH-NHAT.md`). So this repo makes no video unless the owner brings the 3D look back. The channel rules below are those of the old content, kept as a record.
 
 ## Separate channels; the look and the writing style are not decided yet
 - **Channels 13 and 14 are completely separate from the owner's other channels** (owner, 18/11/2026: "ko áp luật
